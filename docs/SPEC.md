@@ -483,7 +483,7 @@ object-src 'none';
 upgrade-insecure-requests
 ```
 
-- `style-src 'unsafe-inline'` is needed by CodeMirror and Motion's inline styles. Scripts are never inline.
+- `style-src 'unsafe-inline'` is needed by CodeMirror and runtime inline styles. Scripts are never inline.
 - The `connect-src` hosts for logs are finalized by spike S2, and must be reduced to the exact hosts observed.
 - Other headers: `Referrer-Policy: strict-origin-when-cross-origin`, `X-Content-Type-Options: nosniff`, `Permissions-Policy: camera=(), microphone=(), geolocation=()`, and `Cross-Origin-Opener-Policy: same-origin`.
 
