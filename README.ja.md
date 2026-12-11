@@ -1,104 +1,90 @@
 # GH Mobile+
 
-スマートフォンのための、非公式・無料・オープンソースのGitHubクライアントです。PWA(Progressive Web App)として動作します。
+モバイルブラウザ向けに設計された、非公式・無料・オープンソースの GitHub クライアント（PWA: Progressive Web App）です。
 
-> GH Mobile+ はGitHub, Inc.とは無関係で、同社の承認を受けたものではありません。
+> GH Mobile+ は GitHub, Inc. と提携しておらず、同社の承認を受けたものではありません。
+
+[English README (README.md)](./README.md)
 
 ## 概要
 
-スマートフォンで差分をレビューしたり、通知を確認したり、リポジトリを探したりできます。ブラウザからインストールでき、セッション情報とオフライン用データは端末に保存されます。
+スマートフォンから Pull Request の差分レビュー、通知の整理、Actions ログの確認、コードの閲覧・編集を軽快に行えます。ブラウザからホーム画面へインストールでき、セッション情報とオフラインキャッシュはすべて端末側で保持します（サーバー側のデータベースやアクセス解析・トラッキングは一切ありません）。
 
-## 機能
+## 主な機能
 
-- **ホーム**:「自分」にはコントリビューションカレンダー、自分のタスクの件数、最近プッシュしたリポジトリ2件を表示します。タスクのカードから該当の一覧に移動できます。「フォロー中」はアクティビティとリリースを分けて表示し、自分宛ての通知へのリンクもあります。左上のアバターをタップするか、画面の左端付近から右にスワイプするとメニューが開きます。
-- **アカウント**:プロフィールの編集と共有、ソーシャルリンクの追加と削除、リポジトリ・フォロワー・フォロー中の一覧表示ができます。設定とアカウント切り替えは画面上部にあります。編集を有効にすると、GitHub がプロフィールの書き込み権限の許可を求めます。
-- **リポジトリ管理**:個人リポジトリの作成とフォークができます。リポジトリの管理者は説明、Web サイト、Issues・Wiki・Projects の有効化、PR のマージ設定を変更できます。
-- **リポジトリと検索**:リポジトリタブから自分のリポジトリを開くことができます。検索タブでは対象を選び、検索条件を指定して GitHub 全体を検索できます。
-- **タスク**:レビュー依頼、作成したオープンな PR、担当している Issue と PR、失敗した CI を確認できます。
-- **通知**:ホーム右上のベルから開きます。一覧でスレッドを読んだり、個別に既読にしたり、複数選んでまとめて操作したりできます。
-- **コードレビュー**:ファイルの確認済みマーク、ハンク単位の移動、行・範囲へのコメント、変更提案(suggestion)、レビューの送信ができます。
-- **PR・Issue**:タイムライン、プレビューと補完付きの入力欄、ラベル、担当者、マージに対応しています。同一リポジトリのブランチを比較して通常の PR やドラフト PR を作成できます。PRの状態は一覧・検索・詳細で共通のアイコンと色で表示します。
-- **コード**:シンタックスハイライト付きでコードを閲覧できます。既存のブランチでテキストファイルを作成・編集し、直接コミットするか、ブランチ・フォーク経由でPRを作成できます。
-- **Actions**:実行一覧、ジョブ、ログ、再実行、キャンセル、inputs付きのworkflow_dispatchに対応しています。
-- 複数アカウント、任意のアプリロック、読み込み済みコンテンツのオフライン閲覧、日本語・英語に対応しています。
+- **ホーム & 作業キュー（Work）:** コントリビューションカレンダー、対応が必要な作業件数（レビュー依頼・自分のオープン PR・担当 Issue / PR・失敗した CI）、直近プッシュしたリポジトリを表示します。「フォロー中」タブではアクティビティとリリース情報を分けて確認できます。
+- **通知（Inbox）:** スレッド閲覧、ワンタップ・スワイプによる既読 / 完了操作（遅延送信による取り消し対応）、複数選択での一括操作に対応します。
+- **コードレビュー:** ファイル単位の確認済みマーク、ハンク移動、単一行・範囲コメント、変更提案（Suggestion）、レビュー送信を行えます。
+- **Pull Request & Issue:** タイムライン表示、プレビュー・入力補完付きエディタ、ラベル・担当者変更、ブランチ比較からの通常 / ドラフト PR 作成、マージ操作に対応します。
+- **コード閲覧・編集:** Web Worker 上の Shiki によるシンタックスハイライト閲覧と、CodeMirror 6 によるテキストファイル新規作成・編集（直接コミット、ブランチ作成 + PR、フォーク + PR）に対応します。
+- **GitHub Actions:** ワークフロー実行一覧、ジョブ・ステップ別ログ、再実行、キャンセル、入力パラメータ付き `workflow_dispatch` を実行できます。
+- **リポジトリ管理 & プロフィール:** 個人リポジトリの作成、フォーク、管理者向けリポジトリ設定変更、プロフィール・SNS リンク編集（編集時のみ `user` スコープを追加認可）、検索条件（Qualifier）付き横断検索を備えています。
+- **モバイルシェル:** 最大5アカウントの切り替え、画面端スワイプによる戻る操作、アプリロック、閲覧済み画面のオフライン表示、日本語・英語 UI に対応します。
 
-## 動作環境
+## 動作環境とインストール
 
-- iOS / iPadOS 18.4以降のSafari、またはAndroidの最新Chromeで動作します。
-- ホーム画面への追加を推奨します。バッジやフルスクリーン表示など、一部の機能はホーム画面に追加したときだけ動作します。
+- **対応ブラウザ:** iOS / iPadOS 18.4 以降の Safari、または Android の最新 Chrome（バッジ表示やフルスクリーン表示を利用するため、ホーム画面への追加を推奨します）。
+- **公開プレビュー:** [gh-mobile-plus.pages.dev](https://gh-mobile-plus.pages.dev)（デスクトップ Chrome でのサインイン・通知取得・公開 Actions ログ閲覧を確認済み。[`docs/TESTING.md`](./docs/TESTING.md) の実機ホーム画面インストール検証は未実施）。
+  - **iPhone / iPad:** Safari で開き、共有メニューから **ホーム画面に追加** を選択後、ホーム画面のアイコンから起動してサインインします（Safari 本体とは独立したセッションになります）。
+  - **Android:** Chrome で開き、**アプリをインストール**（またはブラウザメニューの **ホーム画面に追加**）を選択します。
+  - **通常ブラウザ:** オンボーディング画面で **ブラウザで続ける** を選択すると通常のタブでも利用できます。
 
-## 使い方
+## アーキテクチャ
 
-[gh-mobile-plus.pages.dev](https://gh-mobile-plus.pages.dev) で先行公開しています。デスクトップのChromeでGitHubへのサインイン、通知一覧、公開リポジトリのActionsジョブログを確認済みです。iPhoneとAndroidでホーム画面に追加した状態の実機確認は未実施です。
+React 19 のシングルページアプリケーションが、ブラウザから直接 GitHub の REST API と GraphQL API を呼び出します。GitHub のトークンエンドポイントがブラウザからの CORS リクエストを受け付けないため、`/auth/*` 配下のステートレスな Cloudflare Pages Functions が OAuth（PKCE）のコード交換とリフレッシュトークン更新のみを中継します。
 
-- **iPhone・iPad**:Safariでアドレスを開き、共有ボタンから **ホーム画面に追加** を選びます。ホーム画面のGH Mobile+を開いて、そこでサインインしてください。インストールしたアプリのサインインはSafariとは別に保持されます。
-- **Android**:Chromeでアドレスを開き、アプリに表示される **アプリをインストール** をタップするか、Chromeのメニューから **ホーム画面に追加** を選びます。
-- **ブラウザ**:通常のタブでも利用できます。オンボーディングで **ブラウザで続ける** を選んでください。
+アクセストークンはメモリ上にのみ保持し、リフレッシュトークンは鍵ローテーション対応の暗号化済み `HttpOnly` Cookie（`SameSite=Strict`）に格納します。アカウント別のオフラインキャッシュは IndexedDB に保存されます。詳細な仕様と設計判断は [`docs/SPEC.md`](./docs/SPEC.md) および [`docs/adr/`](./docs/adr/) を参照してください。
 
 ## セルフホスト
 
-Cloudflare Pagesの無料枠で動作します。
+Cloudflare Pages の無料枠で運用できます。
 
-1. GitHubで**OAuth App**を作成します。コールバックURLは`https://<プロジェクト名>.pages.dev/auth/callback`にし、期限付きユーザートークン(expiring user tokens)を有効にします。
-2. Cloudflare PagesでDirect Uploadプロジェクトを作成し、本番ブランチを `main` にします。`wrangler.toml` の `name` にプロジェクト名を設定します。
-3. [docs/SPEC.md §14](docs/SPEC.md#14-configuration)に記載の環境変数とシークレットを設定します。
-
-`public/_headers` がContent Security Policyとセキュリティヘッダーを設定し、`public/_routes.json` がFunctionsを `/auth/*` に限定します。変数として `GHM_GITHUB_CLIENT_ID`、`GHM_TOKEN_MODE`(`expiring`)、`GHM_COOKIE_ACTIVE_KID` を設定します。シークレットとして `GHM_GITHUB_CLIENT_SECRET` と `GHM_COOKIE_KEYS` を設定します。Cookie鍵は `openssl rand -base64 32` で生成し、`{"k1":"<鍵>"}` の形式で保存します。`GHM_DEV_INSECURE_COOKIES`、`GHM_GITHUB_OAUTH_ORIGIN`、`GHM_GITHUB_API_ORIGIN` はローカル開発とテスト専用なので、本番では設定しないでください。About画面から公開リポジトリにリンクしたい場合は、任意のリポジトリ変数 `VITE_GHM_SOURCE_URL` に公開リポジトリのURLを設定します。
-
-`main` にプッシュしてCIの全ジョブが成功すると、GitHub Actionsが検査済みのビルドをデプロイします。リポジトリ変数に `CLOUDFLARE_ACCOUNT_ID`、Actionsシークレットに Cloudflare Pages Edit 権限の `CLOUDFLARE_API_TOKEN` を設定します。OAuthのシークレットはCloudflare Pagesで管理します。
-
-手動デプロイの場合は以下を実行します。
+1. GitHub で **OAuth App** を作成し、コールバック URL に `https://<プロジェクト名>.pages.dev/auth/callback` を設定して期限付きユーザートークン（expiring user tokens）を有効化します。
+2. Cloudflare Pages で **Direct Upload** プロジェクトを作成（本番ブランチ `main`）し、`wrangler.toml` の `name` を一致させます。
+3. [`docs/SPEC.md §14`](./docs/SPEC.md#14-configuration) に従い、環境変数とシークレットを設定します。
+   - **環境変数:** `GHM_GITHUB_CLIENT_ID`、`GHM_TOKEN_MODE`（`expiring`）、`GHM_COOKIE_ACTIVE_KID`（例: `k1`）
+   - **シークレット:** `GHM_GITHUB_CLIENT_SECRET`、`GHM_COOKIE_KEYS`（`openssl rand -base64 32` で生成した鍵を `{"k1":"<鍵>"}` 形式で保存）
+   - `GHM_DEV_INSECURE_COOKIES`、`GHM_GITHUB_OAUTH_ORIGIN`、`GHM_GITHUB_API_ORIGIN` はローカル開発・テスト専用のため、本番環境では設定しないでください。
+   - About 画面にソースコードへのリンクを表示する場合は、ビルド環境変数 `VITE_GHM_SOURCE_URL` に公開リポジトリ URL を設定します。
+4. GitHub Actions から `main` プッシュ時に自動デプロイする場合は、リポジトリ変数 `CLOUDFLARE_ACCOUNT_ID` と Actions シークレット `CLOUDFLARE_API_TOKEN`（Cloudflare Pages Edit 権限）を設定します。手動デプロイは以下のコマンドで行えます。
 
 ```sh
 pnpm build
 pnpm exec wrangler pages deploy dist --branch main
 ```
 
-Cookie鍵を入れ替えるときは、新しいkidを `GHM_COOKIE_KEYS` に追加し、`GHM_COOKIE_ACTIVE_KID` をそのkidに向けます。古いkidは、残したいセッションの最長期間(リフレッシュトークンは最長6か月)が過ぎてから削除します。
+Cookie 暗号鍵をローテーションする際は、`GHM_COOKIE_KEYS` に新しい `kid` を追加して `GHM_COOKIE_ACTIVE_KID` を切り替え、維持したいセッションの最長有効期間（リフレッシュトークンは最長6か月）が経過した後に旧 `kid` を削除します。
 
 ## 開発
 
-Node.js LTSとpnpmが必要です。
+Node.js LTS と `pnpm` が必要です。ローカル開発用にコールバック URL を `http://localhost:8788/auth/callback` とした開発用 GitHub OAuth App を別途作成してください。
 
 ```sh
-pnpm install
-cp .dev.vars.example .dev.vars   # 開発用OAuth Appの値を記入
+pnpm install --frozen-lockfile
+cp .dev.vars.example .dev.vars   # 開発用 OAuth App の設定値を記入
 pnpm dev
 ```
 
-ローカル開発用には本番とは別のOAuth Appを用意してください。コールバックURLは`http://localhost:8788/auth/callback`です。
+| コマンド | 内容 |
+| --- | --- |
+| `pnpm dev` | SPA と `/auth/*` Functions を `http://localhost:8788` で起動 |
+| `pnpm typecheck` | TypeScript 型チェック |
+| `pnpm lint` | ESLint 実行（警告ゼロ必須） |
+| `pnpm format:check` / `pnpm format` | Prettier フォーマットの検証 / 適用 |
+| `pnpm i18n:check` | `en` / `ja` メッセージカタログのキー整合性検証 |
+| `pnpm test` | ユニットテストおよび Cloudflare Worker テスト（Vitest） |
+| `pnpm e2e` | Playwright E2E テスト（WebKit iPhone 15、Chromium Pixel 8・デスクトップ） |
+| `pnpm build && pnpm size` | 本番ビルドおよび初期 JS バンドルサイズ上限の検証 |
+| `pnpm ci:all` | CI で実行される全検証スイートを一括実行 |
+| `pnpm gql:generate` | `schema/github.graphql` から GraphQL 型定義を再生成 |
+| `pnpm icons` / `pnpm run licenses` | PWA アイコン / ライセンス一覧の再生成 |
 
-| 用途 | コマンド |
-|---|---|
-| インストール | `pnpm install --frozen-lockfile` |
-| アプリと `/auth` 関数を http://localhost:8788 で起動 | `pnpm dev` |
-| 型チェック | `pnpm typecheck` |
-| Lint(警告ゼロ) | `pnpm lint` |
-| フォーマットの確認 / 適用 | `pnpm format:check` / `pnpm format` |
-| ユニットテストとWorkerテスト | `pnpm test` |
-| E2Eテスト(WebKit iPhone 15、Chromium Pixel 8) | `pnpm e2e` |
-| メッセージカタログの整合性 | `pnpm i18n:check` |
-| 本番ビルドとサイズ上限の確認 | `pnpm build && pnpm size` |
-| CIと同じチェック一式 | `pnpm ci:all` |
-| GraphQLの型を再生成 | `pnpm gql:generate` |
-| アプリアイコン / ライセンス一覧を再生成 | `pnpm icons` / `pnpm run licenses` |
+初回 E2E 実行前に `pnpm exec playwright install webkit chromium` を実行してください。E2E テストは `.dev.vars` を参照せず、ポート `8788`（HTTPS）の本番ビルドとポート `8790` のモック GitHub サーバーで動作します。開発ビルド（`pnpm dev`）では `/__diagnostics` から `docs/SPEC.md §12` のスパイク検証を実行できます。
 
-初回のE2E実行前に `pnpm exec playwright install webkit chromium` が必要です。E2Eテストは本番ビルドをHTTPSのポート8788で配信し、ポート8790のモックGitHubを使います。`.dev.vars` は読み込みません。
+## コントリビュート・セキュリティ
 
-開発ビルドでは、`/__diagnostics` がサインイン中のアカウントでSPEC §12のスパイク検証を実行します。通知の検証は、すでに既読のスレッドを1件選んで既読・完了にし、購読を解除します。
-
-## アーキテクチャ
-
-ReactのシングルページアプリがGitHubのREST APIとGraphQL APIをブラウザから直接呼び出します。`/auth`配下に置いた状態を持たないCloudflareの関数が、OAuthのコード交換とトークン更新だけを担当します。GitHubのトークンエンドポイントがブラウザからのリクエストを受け付けないため、この関数が必要です。
-
-アクセストークンはメモリ上にだけ置き、リフレッシュトークンは暗号化したHttpOnly Cookieに保存します。データベース、アクセス解析、トラッキングはありません。
-
-詳しくは[docs/SPEC.md](docs/SPEC.md)と[docs/adr](docs/adr)を参照してください。
-
-## コントリビュート
-
-[CONTRIBUTING.md](CONTRIBUTING.md)を参照してください。セキュリティ上の問題は[SECURITY.md](SECURITY.md)の手順で報告してください。
+コントリビュート手順は [`CONTRIBUTING.md`](./CONTRIBUTING.md)、脆弱性の非公開報告手順は [`SECURITY.md`](./SECURITY.md) を参照してください。
 
 ## ライセンス
 
-[MIT](LICENSE)
+[MIT](./LICENSE)
